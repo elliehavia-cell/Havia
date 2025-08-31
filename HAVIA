@@ -1,0 +1,294 @@
+import React, { useMemo, useState, useEffect } from "react"; import { motion } from "framer-motion"; import { Apple, Dumbbell, HeartPulse, Leaf, Moon, Sun, Menu, X, ArrowRight, CheckCircle2, PlayCircle, ShieldCheck, Sparkles, Salad, UtensilsCrossed, Activity, Flame, Coffee, Footprints } from "lucide-react"; import { Button } from "@/components/ui/button"; import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"; import { Badge } from "@/components/ui/badge"; import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"; import { Input } from "@/components/ui/input"; import { Textarea } from "@/components/ui/textarea"; import { Separator } from "@/components/ui/separator"; import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"; import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, } from "recharts";
+
+// --- Sample data for charts --- const progressData = [ { week: "W1", weight: 84 }, { week: "W2", weight: 83 }, { week: "W3", weight: 82.4 }, { week: "W4", weight: 81.9 }, { week: "W5", weight: 81.2 }, { week: "W6", weight: 80.5 }, { week: "W7", weight: 79.9 }, { week: "W8", weight: 79.2 }, ];
+
+const features = [ { icon: <HeartPulse className="w-6 h-6" />, title: "Holistic Coaching", desc: "Evidence-based plans for sleep, stress, movement, and nutrition.", }, { icon: <Dumbbell className="w-6 h-6" />, title: "Adaptive Workouts", desc: "Smart routines that scale with your goals and schedule.", }, { icon: <Apple className="w-6 h-6" />, title: "Personalized Nutrition", desc: "Macro-aware meal plans with seasonal, affordable ingredients.", }, { icon: <ShieldCheck className="w-6 h-6" />, title: "Medical-Grade Privacy", desc: "Your health data is encrypted and never sold to third parties.", }, ];
+
+const programs = [ { name: "Revive: 4-Week Reset", tag: "Beginner", icon: <Sparkles className="w-5 h-5" />, points: ["Gentle mobility", "Protein-forward meals", "Sleep anchors"], }, { name: "Lean & Strong", tag: "Intermediate", icon: <Activity className="w-5 h-5" />, points: ["Progressive strength", "Zone 2 cardio", "Creatine protocol"], }, { name: "Endurance Plus", tag: "Athlete", icon: <Footprints className="w-5 h-5" />, points: ["Polarized training", "Fueling strategy", "Recovery drills"], }, ];
+
+const recipes = [ { title: "Green Goddess Power Bowl", kcal: 520, macros: "34g P / 58g C / 18g F", icon: <Salad className="w-4 h-4" />, }, { title: "Overnight Protein Oats", kcal: 410, macros: "32g P / 49g C / 11g F", icon: <Coffee className="w-4 h-4" />, }, { title: "Citrus Salmon & Quinoa", kcal: 600, macros: "38g P / 57g C / 21g F", icon: <UtensilsCrossed className="w-4 h-4" />, }, ];
+
+const plans = [ { name: "Starter", price: "$0", period: "forever", highlights: [ "Weekly newsletter", "5 sample workouts", "3 healthy recipes", ], cta: "Get Started", }, { name: "Pro", price: "$19", period: "/mo", popular: true, highlights: [ "Personalized plan", "Macro targets", "Habit tracking", "Chat support", ], cta: "Start Free Trial", }, { name: "Elite", price: "$79", period: "/mo", highlights: [ "1:1 coach access", "Bi-weekly check-ins", "Custom meal plans", "Advanced analytics", ], cta: "Talk to Sales", }, ];
+
+const Section = ({ children, id }: { children: React.ReactNode; id?: string }) => (
+
+  <section id={id} className="relative py-20 md:py-28">
+    <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-transparent to-black/5 dark:to-white/5" />
+    <div className="container mx-auto px-4 max-w-7xl">{children}</div>
+  </section>
+);export default function Havia() { const [dark, setDark] = useState(true); const [openMenu, setOpenMenu] = useState(false);
+
+useEffect(() => { document.documentElement.classList.toggle("dark", dark); }, [dark]);
+
+const year = useMemo(() => new Date().getFullYear(), []);
+
+const FeatureCard = ({ icon, title, desc }: any) => ( <Card className="backdrop-blur-xl bg-white/60 dark:bg-neutral-900/60 border-white/30 dark:border-white/10 shadow-xl rounded-2xl"> <CardHeader> <div className="flex items-center gap-3"> <div className="p-2 rounded-xl bg-gradient-to-br from-emerald-400/40 to-teal-500/40 text-emerald-900 dark:text-emerald-100"> {icon} </div> <h3 className="text-xl font-semibold">{title}</h3> </div> </CardHeader> <CardContent> <p className="text-neutral-600 dark:text-neutral-300 leading-relaxed">{desc}</p> </CardContent> </Card> );
+
+return ( <div className="min-h-screen bg-gradient-to-b from-emerald-50 via-white to-emerald-50 dark:from-neutral-950 dark:via-neutral-950 dark:to-neutral-900 text-neutral-900 dark:text-neutral-50"> {/* Top Nav */} <header className="sticky top-0 z-50 backdrop-blur supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-neutral-900/50 border-b border-black/5 dark:border-white/10"> <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between"> <a href="#home" className="flex items-center gap-2"> <Leaf className="w-6 h-6" /> <span className="font-bold text-lg tracking-tight">Havia Health</span> <Badge className="ml-2" variant="secondary">Beta</Badge> </a> <nav className="hidden md:flex items-center gap-8 text-sm"> <a href="#programs" className="hover:opacity-80">Programs</a> <a href="#nutrition" className="hover:opacity-80">Nutrition</a> <a href="#progress" className="hover:opacity-80">Progress</a> <a href="#pricing" className="hover:opacity-80">Pricing</a> <a href="#contact" className="hover:opacity-80">Contact</a> </nav> <div className="flex items-center gap-3"> <Button variant="ghost" size="icon" aria-label="Toggle theme" onClick={() => setDark((d) => !d)}> {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />} </Button> <Button className="hidden md:inline-flex">Get Started</Button> <Sheet open={openMenu} onOpenChange={setOpenMenu}> <SheetTrigger asChild> <Button variant="outline" size="icon" className="md:hidden" aria-label="Open menu"> <Menu className="w-5 h-5" /> </Button> </SheetTrigger> <SheetContent side="right" className="bg-white/90 dark:bg-neutral-900/90 backdrop-blur"> <div className="mt-10 grid gap-4"> {[ ["Programs", "#programs"], ["Nutrition", "#nutrition"], ["Progress", "#progress"], ["Pricing", "#pricing"], ["Contact", "#contact"], ].map(([label, href]) => ( <a key={label} onClick={() => setOpenMenu(false)} href={href as string} className="text-lg"> {label} </a> ))} <Button className="mt-4">Get Started</Button> </div> </SheetContent> </Sheet> </div> </div> </header>
+
+{/* Hero */}
+  <Section id="home">
+    <div className="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <Badge variant="secondary" className="mb-4 inline-flex items-center gap-2">
+          <Sparkles className="w-4 h-4" />
+          Built for sustainable health
+        </Badge>
+        <motion.h1
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl md:text-6xl font-black tracking-tight"
+        >
+          Feel great, perform better.
+        </motion.h1>
+        <p className="mt-6 text-lg text-neutral-700 dark:text-neutral-300 leading-relaxed">
+          Havia combines science-backed coaching with beautiful design to help you sleep deeper, eat smarter, and move daily — without burnout.
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Button className="group">
+            Start your plan
+            <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-0.5" />
+          </Button>
+          <Button variant="outline" className="gap-2">
+            <PlayCircle className="w-4 h-4" /> Watch demo
+          </Button>
+          <div className="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+            <CheckCircle2 className="w-4 h-4" /> No spam, cancel anytime
+          </div>
+        </div>
+        <div className="mt-8 flex items-center gap-6 text-sm">
+          <div className="flex items-center gap-2"><Flame className="w-4 h-4" /> 1200+ active members</div>
+          <div className="flex items-center gap-2"><ShieldCheck className="w-4 h-4" /> HIPAA-style privacy</div>
+        </div>
+      </div>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.98 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="relative"
+      >
+        <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-black/5 dark:border-white/10">
+          {/* Placeholder visual */}
+          <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,theme(colors.emerald.200)_0%,transparent_45%),radial-gradient(ellipse_at_top_right,theme(colors.teal.300)_0%,transparent_40%),radial-gradient(ellipse_at_bottom_left,theme(colors.sky.300)_0%,transparent_40%)] dark:bg-[radial-gradient(ellipse_at_center,theme(colors.emerald.900)_0%,transparent_45%),radial-gradient(ellipse_at_top_right,theme(colors.teal.800)_0%,transparent_40%),radial-gradient(ellipse_at_bottom_left,theme(colors.sky.900)_0%,transparent_40%)] grid place-items-center">
+            <div className="text-center p-8">
+              <h3 className="text-2xl font-bold mb-2">Live Coaching Dashboard</h3>
+              <p className="text-neutral-700 dark:text-neutral-300 max-w-md mx-auto">Track habits, workouts, and recovery. Benchmarks adapt to your readiness so you can progress sustainably.</p>
+            </div>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </Section>
+
+  {/* Features */}
+  <Section>
+    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {features.map((f) => (
+        <FeatureCard key={f.title} {...f} />
+      ))}
+    </div>
+  </Section>
+
+  {/* Programs */}
+  <Section id="programs">
+    <div className="flex items-end justify-between gap-6 mb-8">
+      <div>
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Programs that meet you where you are</h2>
+        <p className="mt-2 text-neutral-600 dark:text-neutral-300">Choose a track, then personalize with your schedule and equipment.</p>
+      </div>
+      <Tabs defaultValue="beginner" className="hidden md:block">
+        <TabsList>
+          <TabsTrigger value="beginner">Beginner</TabsTrigger>
+          <TabsTrigger value="intermediate">Intermediate</TabsTrigger>
+          <TabsTrigger value="athlete">Athlete</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    </div>
+    <div className="grid md:grid-cols-3 gap-6">
+      {programs.map((p) => (
+        <Card key={p.name} className="rounded-2xl border-white/30 dark:border-white/10 bg-white/60 dark:bg-neutral-900/60 backdrop-blur">
+          <CardHeader className="flex flex-row items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Badge variant="secondary">{p.tag}</Badge>
+            </div>
+            <div className="p-2 rounded-xl bg-emerald-500/20">{p.icon}</div>
+          </CardHeader>
+          <CardContent>
+            <h3 className="text-xl font-semibold mb-3">{p.name}</h3>
+            <ul className="space-y-2 text-neutral-700 dark:text-neutral-300">
+              {p.points.map((pt: string) => (
+                <li key={pt} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> {pt}</li>
+              ))}
+            </ul>
+          </CardContent>
+          <CardFooter>
+            <Button className="w-full">Explore</Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  {/* Nutrition */}
+  <Section id="nutrition">
+    <div className="grid lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Nutrition that fits real life</h2>
+        <p className="mt-3 text-neutral-600 dark:text-neutral-300">We prioritize protein, fiber, and flavor. No crash diets. No rules that break your social life.</p>
+        <div className="mt-6 grid sm:grid-cols-3 gap-4">
+          {recipes.map((r) => (
+            <Card key={r.title} className="rounded-2xl bg-white/70 dark:bg-neutral-900/60 border-white/30 dark:border-white/10">
+              <CardHeader className="pb-2">
+                <div className="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+                  {r.icon} Chef-crafted
+                </div>
+              </CardHeader>
+              <CardContent>
+                <h3 className="font-semibold">{r.title}</h3>
+                <p className="text-sm mt-1">{r.kcal} kcal · {r.macros}</p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+      <div className="rounded-3xl border border-black/5 dark:border-white/10 overflow-hidden shadow-xl">
+        <div className="p-6 bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
+          <h3 className="font-semibold mb-2">8-week body recomposition trend</h3>
+          <div className="w-full h-72">
+            <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={progressData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="week" />
+                <YAxis domain={[78, 85]} tickCount={8} />
+                <Tooltip />
+                <Line type="monotone" dataKey="weight" strokeWidth={3} dot={false} />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-3">Average weekly change: −0.35 kg (steady & sustainable)</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  {/* Progress / App CTA */}
+  <Section id="progress">
+    <div className="rounded-3xl overflow-hidden border border-black/5 dark:border-white/10 bg-gradient-to-br from-emerald-100 via-white to-emerald-50 dark:from-emerald-900/20 dark:via-neutral-900 dark:to-teal-900/10">
+      <div className="grid lg:grid-cols-2 gap-10 p-10">
+        <div>
+          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Your health, beautifully organized</h2>
+          <p className="mt-3 text-neutral-700 dark:text-neutral-300">Daily habit streaks, readiness score, and recovery cues ensure you train hard *and* recover smarter.</p>
+          <ul className="mt-6 space-y-3">
+            {[
+              "Daily readiness informed by sleep & HRV",
+              "Automated grocery list from your plan",
+              "Coach feedback in under 24 hours",
+            ].map((li) => (
+              <li key={li} className="flex items-center gap-2"><CheckCircle2 className="w-5 h-5" /> {li}</li>
+            ))}
+          </ul>
+          <div className="mt-6 flex gap-3">
+            <Button>Try the App</Button>
+            <Button variant="outline">See How It Works</Button>
+          </div>
+        </div>
+        <div className="relative">
+          <div className="aspect-[9/16] max-w-sm mx-auto rounded-[2rem] border border-black/10 dark:border-white/10 overflow-hidden shadow-2xl bg-white/70 dark:bg-neutral-900/60 backdrop-blur">
+            <div className="p-4">
+              <div className="w-24 h-2 mx-auto rounded-full bg-black/10 dark:bg-white/10" />
+            </div>
+            <div className="px-6 py-4">
+              <h3 className="font-semibold">Today</h3>
+              <Separator className="my-3" />
+              <div className="space-y-3 text-sm">
+                <div className="flex items-center justify-between"><span>Walk 8,000 steps</span><Badge variant="secondary">In progress</Badge></div>
+                <div className="flex items-center justify-between"><span>Strength: Lower Body</span><Badge>Done</Badge></div>
+                <div className="flex items-center justify-between"><span>Protein: 150g target</span><Badge variant="outline">75g</Badge></div>
+                <div className="flex items-center justify-between"><span>Sleep: 7-9 hrs</span><Badge variant="secondary">Scheduled</Badge></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  {/* Pricing */}
+  <Section id="pricing">
+    <div className="text-center max-w-3xl mx-auto">
+      <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Pricing for every journey</h2>
+      <p className="mt-2 text-neutral-600 dark:text-neutral-300">Start free, upgrade when you’re ready for more personalization.</p>
+    </div>
+    <div className="mt-10 grid md:grid-cols-3 gap-6">
+      {plans.map((plan) => (
+        <Card key={plan.name} className={`rounded-2xl border-white/30 dark:border-white/10 ${plan.popular ? "ring-2 ring-emerald-500" : ""} bg-white/70 dark:bg-neutral-900/60 backdrop-blur`}>
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <h3 className="text-xl font-semibold">{plan.name}</h3>
+              {plan.popular && <Badge className="uppercase">Most Popular</Badge>}
+            </div>
+            <div className="mt-2 flex items-baseline gap-1">
+              <span className="text-4xl font-black">{plan.price}</span>
+              <span className="text-neutral-600 dark:text-neutral-400">{plan.period}</span>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <ul className="space-y-2 text-neutral-700 dark:text-neutral-300">
+              {plan.highlights.map((h) => (
+                <li key={h} className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4" /> {h}</li>
+              ))}
+            </ul>
+          </CardContent>
+          <CardFooter>
+            <Button className="w-full">{plan.cta}</Button>
+          </CardFooter>
+        </Card>
+      ))}
+    </div>
+  </Section>
+
+  {/* Contact */}
+  <Section id="contact">
+    <div className="grid lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Let’s build your healthiest year yet</h2>
+        <p className="mt-2 text-neutral-600 dark:text-neutral-300">Have questions about programs, corporate wellness, or partnerships? Send us a note.</p>
+        <div className="mt-6">
+          <form className="grid sm:grid-cols-2 gap-4">
+            <div className="sm:col-span-1">
+              <label className="text-sm mb-1 block">Full name</label>
+              <Input placeholder="Alex Morgan" required />
+            </div>
+            <div className="sm:col-span-1">
+              <label className="text-sm mb-1 block">Email</label>
+              <Input type="email" placeholder="you@vitalia.health" required />
+            </div>
+            <div className="sm:col-span-2">
+              <label className="text-sm mb-1 block">Message</label>
+              <Textarea rows={5} placeholder="Tell us what you’re aiming for…" required />
+            </div>
+            <div className="sm:col-span-2">
+              <Button className="w-full">Send message</Button>
+            </div>
+          </form>
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-3">By submitting, you agree to our terms and acknowledge our privacy policy.</p>
+        </div>
+      </div>
+      <Card className="rounded-2xl bg-white/70 dark:bg-neutral-900/60 border-white/30 dark:border-white/10">
+        <CardHeader>
+          <h3 className="text-xl font-semibold">Newsletter</h3>
+          <p className="text-neutral-600 dark:text-neutral-400">Actionable health ideas, once a week. No noise.</p>
+        </CardHeader>
+        <CardContent>
+          <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
+            <Input type="email" placeholder="your@email.com" required className="h-11" />
+            <Button className="h-11">Subscribe</Button>
+          </form>
+        </CardContent>
+        <CardFooter>
+          <div className="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+            <ShieldCheck className="w-4 h-4" /> We respect your privacy.
+          </div>
+        </CardFooter>
